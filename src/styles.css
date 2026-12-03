@@ -488,3 +488,62 @@ h1, h2, h3 { font-weight: 600; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Responsive sizing without clipping page content. */
+.grid-2 > *, .grid-3 > *, .grid-4 > *, .review-grid > *,
+.detail-layout > *, .hero-inner > *, .row > *, .card { min-width: 0; }
+.input, .search-input, .select-wrap, .table-wrap, .tabs { max-width: 100%; }
+.info-row dd, .uploaded-file strong, .profile-row, .notif-body,
+.callout-text, .mini-job, .detail-card { overflow-wrap: anywhere; }
+.btn { max-width: 100%; }
+.btn > span { white-space: normal; }
+.topbar-title { min-width: 0; }
+.topbar-actions { flex-shrink: 0; }
+.table-wrap, .tabs { overscroll-behavior-x: contain; }
+@media (max-width: 900px) {
+  .public-nav { height: auto; min-height: 70px; flex-wrap: wrap; padding-top: 12px; padding-bottom: 12px; }
+  .public-links a:not(.btn) { display: inline-flex; }
+  .sidebar { max-width: calc(100vw - 44px); height: 100dvh; }
+}
+@media (max-width: 640px) {
+  .public-nav { justify-content: center; gap: 12px; }
+  .public-links { width: 100%; justify-content: space-between; gap: 12px; }
+  .public-links a { min-height: 44px; align-items: center; }
+  .hero-actions { flex-direction: column; }
+  .hero-actions .btn { width: 100%; }
+  .hero h1 { font-size: clamp(34px, 10vw, 44px); }
+  .auth-page { padding: 24px 12px; }
+  .auth-card { padding: 22px 18px; border-radius: 8px; }
+  .auth-card .row.between { flex-wrap: wrap; }
+  .input, .search-input input { font-size: 16px; }
+  .btn-sm, .icon-btn, .demo-chip, .page-num { min-height: 44px; }
+  .icon-btn, .page-num { min-width: 44px; }
+  .topbar { padding: 0 12px; gap: 8px; }
+  .topbar-title { gap: 6px; }
+  .topbar h1 { font-size: 16px; line-height: 1.3; }
+  .topbar-actions { gap: 2px; }
+  .account-btn { gap: 4px; padding: 4px; }
+  .popover { position: fixed; top: 80px; right: 12px; max-width: calc(100vw - 24px); max-height: calc(100dvh - 96px); overflow-y: auto; }
+  .page-heading h1 { font-size: 26px; }
+  .filter-bar > .select-wrap { flex: 1 1 160px; min-width: 0; }
+  .filter-bar > .btn { flex: 1 1 130px; }
+  .pagination { flex-direction: column; align-items: flex-start; padding: 14px 0; }
+  .pagination-buttons { max-width: 100%; flex-wrap: wrap; }
+  .stepper { flex-direction: column; gap: 12px; }
+  .stepper li { flex-direction: row; text-align: left; gap: 12px; }
+  .stepper li::before { display: none; }
+  .step-num { flex-shrink: 0; }
+  .info-row { flex-wrap: wrap; gap: 4px 12px; }
+  .info-row dd { text-align: left; }
+  .settings-row { align-items: flex-start; }
+  .settings-row > div { min-width: 0; overflow-wrap: anywhere; }
+  .uploaded-file { flex-wrap: wrap; }
+  .uploaded-file > div { min-width: 120px; }
+  .modal-overlay { padding: 12px; }
+  .modal { max-height: calc(100dvh - 24px); }
+  .modal-head, .modal-body, .modal-foot { padding: 16px; }
+  .modal-foot .btn { flex: 1 1 120px; }
+  .drawer { height: 100dvh; }
+  .drawer-foot { flex-wrap: wrap; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+  .drawer-foot .btn { flex: 1 1 140px; }
+}
